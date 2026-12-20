@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6f2f11fe3dc9906cccf345ef0d704d41042e540db57027a69f1529e4ef48416b",
-      "source": {
-        "revision": "307d1df901b5cbd9a9c56c7a299022f5a02f3ef8",
-        "path": "README.md",
-        "sha256": "9e7645fdb4f63c400adbc6a230b57674da5aceaf71a692630d56a4ee1e1279ce",
-        "authors": [
-          "Dattier"
-        ],
-        "locator": "MathOverflow question 273976, revision one, second paragraph",
-        "prior_credit": "Dattier posed the question on MathOverflow in July 2017. Warren and Bray studied repeated prime factors of Mersenne numbers, which addresses only part of the arithmetic background."
-      },
       "reading": {
         "en": {
           "statement": "For every prime $p$, must every finite group $G$ of order $2^p-1$ be abelian?",
@@ -35,7 +23,43 @@
           "title": "素数次幂对应的梅森数阶群的交换性",
           "value": "群阶在什么条件下能迫使所有元素彼此交换？这里考察一个包含合数的无穷数族。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At the smallest prime, two, the order is three. At eleven, the order is two thousand forty-seven, the product of twenty-three and eighty-nine. No primality condition is imposed on the order.",
+        "correspondence": {
+          "conclusion": "Every pair of elements in the group commutes.",
+          "correspondence": "The group order is a finite integer in the question, so the finite type restriction follows from the source. Every finite group has a representative in Type. The exponent is at least two, so natural subtraction gives the stated integer. The question makes no assumption about the exponent of the group itself.",
+          "definitions": "Nat.Prime is ordinary primality. Nat.card counts the elements of the finite type. The last equality expresses commutativity directly.",
+          "hypotheses": "The prime $p$ may be $2$. The integer $2^p-1$ may be composite. The conclusion means that $xy=yx$ for all $x,y\\in G$.",
+          "reviewer": "site-review-eKJnDl6-F-OVEiIuSBoT0ObxyUCvdj6l5k4xMKSXGp0",
+          "scope": "The opening paragraph recounts a chat and makes no mathematical assertion. The second paragraph is the only question. A cyclicity requirement would be stronger than the stated commutativity.",
+          "source_statement": "For every prime $p$, must every finite group $G$ of order $2^p-1$ be abelian?"
+        },
+        "dependencies": "Mathlib natural number primality, finite cardinality and the group multiplication law.",
+        "domains": "Natural prime exponents, all finite groups of the prescribed cardinality and all ordered pairs of their elements.",
+        "evidence": {
+          "audit_sha256": "0247574ebf74e9085ebacce28cc4c03ef8888ead7c4cc8eaf787fc185bd3ffac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "270e0e917c76de2ba3047d90c51d4a6628c2f31d1aeb52da639939f65d34da1b"
+        },
+        "nonvacuity": "At every allowed exponent the order is positive and there is a cyclic group of that order. All groups of the same order are quantified over.",
+        "preparer": "site-publication-307d1df901b5cbd9a9c56c7a299022f5a02f3ef8",
+        "reviewer": "site-review-eKJnDl6-F-OVEiIuSBoT0ObxyUCvdj6l5k4xMKSXGp0",
+        "source_sha256": "9e7645fdb4f63c400adbc6a230b57674da5aceaf71a692630d56a4ee1e1279ce",
+        "target_digest": "6f2f11fe3dc9906cccf345ef0d704d41042e540db57027a69f1529e4ef48416b"
+      },
+      "source": {
+        "authors": [
+          "Dattier"
+        ],
+        "locator": "MathOverflow question 273976, revision one, second paragraph",
+        "path": "README.md",
+        "prior_credit": "Dattier posed the question on MathOverflow in July 2017. Warren and Bray studied repeated prime factors of Mersenne numbers, which addresses only part of the arithmetic background.",
+        "revision": "307d1df901b5cbd9a9c56c7a299022f5a02f3ef8",
+        "sha256": "9e7645fdb4f63c400adbc6a230b57674da5aceaf71a692630d56a4ee1e1279ce"
+      },
+      "state": "ready",
+      "target_digest": "6f2f11fe3dc9906cccf345ef0d704d41042e540db57027a69f1529e4ef48416b"
     }
   }
 }
