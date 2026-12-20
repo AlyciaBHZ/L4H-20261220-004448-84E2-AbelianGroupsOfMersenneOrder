@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261220-004448-84E2-AbelianGroupsOfMersenneOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6f2f11fe3dc9906cccf345ef0d704d41042e540db57027a69f1529e4ef48416b",
+      "source": {
+        "revision": "307d1df901b5cbd9a9c56c7a299022f5a02f3ef8",
+        "path": "README.md",
+        "sha256": "9e7645fdb4f63c400adbc6a230b57674da5aceaf71a692630d56a4ee1e1279ce",
+        "authors": [
+          "Dattier"
+        ],
+        "locator": "MathOverflow question 273976, revision one, second paragraph",
+        "prior_credit": "Dattier posed the question on MathOverflow in July 2017. Warren and Bray studied repeated prime factors of Mersenne numbers, which addresses only part of the arithmetic background."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every prime $p$, must every finite group $G$ of order $2^p-1$ be abelian?",
+          "title": "Commutativity of groups of Mersenne order for prime indices",
+          "value": "Which restrictions on the order alone can force all group elements to commute? This question tests an infinite family that includes composite orders."
+        },
+        "zh": {
+          "statement": "对每个素数 $p$，阶为 $2^p-1$ 的有限群 $G$ 都是阿贝尔群吗？",
+          "title": "素数次幂对应的梅森数阶群的交换性",
+          "value": "群阶在什么条件下能迫使所有元素彼此交换？这里考察一个包含合数的无穷数族。"
+        }
+      }
+    }
+  }
 }
