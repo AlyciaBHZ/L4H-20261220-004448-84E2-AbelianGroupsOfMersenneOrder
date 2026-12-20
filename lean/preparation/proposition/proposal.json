@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$",
+      "id": "group",
+      "lean_fragment": "∀ (G : Type) [Group G] [Finite G]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a prime number",
+      "id": "prime",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|G|=2^p-1$",
+      "id": "order",
+      "lean_fragment": "Nat.card G = 2 ^ p - 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is it abelian",
+      "id": "commute",
+      "lean_fragment": "∀ x y : G, x * y = y * x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-307d1df901b5cbd9a9c56c7a299022f5a02f3ef8",
+  "reading": {
+    "en": {
+      "contribution": "This asks about all group structures at each of the specified orders. A single pair of elements failing to commute in any one of them would settle the question negatively.",
+      "credit": "Dattier posed the question on MathOverflow in July 2017. Warren and Bray studied repeated prime factors of Mersenne numbers, which addresses only part of the arithmetic background.",
+      "motivation": "Groups of prime order are cyclic. A Mersenne number can be composite even when the exponent in its definition is prime. Can a noncommutative group occur at such an order?",
+      "statement": "For every prime $p$, must every finite group $G$ of order $2^p-1$ be abelian?",
+      "title": "Commutativity of groups of Mersenne order for prime indices"
+    },
+    "zh": {
+      "contribution": "题目涵盖每个指定阶数上的所有群结构。只要在其中一个群中找到两个不交换的元素，就能给出否定答案。",
+      "credit": "Dattier 于二〇一七年七月在 MathOverflow 提出此问。Warren 和 Bray 研究了梅森数的重复素因子，给出了相关的数论背景。",
+      "motivation": "素数阶群是循环群。梅森数的指数即使是素数，梅森数本身也可能是合数。这样的阶数能否出现非交换群？",
+      "statement": "对每个素数 $p$，阶为 $2^p-1$ 的有限群 $G$ 都是阿贝尔群吗？",
+      "title": "素数次幂对应的梅森数阶群的交换性"
+    }
+  },
+  "repository": "lean4human/L4H-20261220-004448-84E2-AbelianGroupsOfMersenneOrder",
+  "review_scope": {
+    "boundary_cases": "At the smallest prime, two, the order is three. At eleven, the order is two thousand forty-seven, the product of twenty-three and eighty-nine. No primality condition is imposed on the order.",
+    "correspondence": {
+      "conclusion": "Every pair of elements in the group commutes.",
+      "correspondence": "The group order is a finite integer in the question, so the finite type restriction follows from the source. Every finite group has a representative in Type. The exponent is at least two, so natural subtraction gives the stated integer. The question makes no assumption about the exponent of the group itself.",
+      "definitions": "Nat.Prime is ordinary primality. Nat.card counts the elements of the finite type. The last equality expresses commutativity directly.",
+      "hypotheses": "The prime $p$ may be $2$. The integer $2^p-1$ may be composite. The conclusion means that $xy=yx$ for all $x,y\\in G$.",
+      "reviewer": "site-review-eKJnDl6-F-OVEiIuSBoT0ObxyUCvdj6l5k4xMKSXGp0",
+      "scope": "The opening paragraph recounts a chat and makes no mathematical assertion. The second paragraph is the only question. A cyclicity requirement would be stronger than the stated commutativity.",
+      "source_statement": "For every prime $p$, must every finite group $G$ of order $2^p-1$ be abelian?"
+    },
+    "dependencies": "Mathlib natural number primality, finite cardinality and the group multiplication law.",
+    "domains": "Natural prime exponents, all finite groups of the prescribed cardinality and all ordered pairs of their elements.",
+    "nonvacuity": "At every allowed exponent the order is positive and there is a cyclic group of that order. All groups of the same order are quantified over.",
+    "preparer": "site-publication-307d1df901b5cbd9a9c56c7a299022f5a02f3ef8",
+    "reviewer": "site-review-eKJnDl6-F-OVEiIuSBoT0ObxyUCvdj6l5k4xMKSXGp0",
+    "source_sha256": "9e7645fdb4f63c400adbc6a230b57674da5aceaf71a692630d56a4ee1e1279ce",
+    "target_digest": "6f2f11fe3dc9906cccf345ef0d704d41042e540db57027a69f1529e4ef48416b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dattier"
+    ],
+    "locator": "MathOverflow question 273976, revision one, second paragraph",
+    "path": "README.md",
+    "prior_credit": "Dattier posed the question on MathOverflow in July 2017. Warren and Bray studied repeated prime factors of Mersenne numbers, which addresses only part of the arithmetic background.",
+    "revision": "307d1df901b5cbd9a9c56c7a299022f5a02f3ef8",
+    "sha256": "9e7645fdb4f63c400adbc6a230b57674da5aceaf71a692630d56a4ee1e1279ce"
+  },
+  "source_digest": "9e7645fdb4f63c400adbc6a230b57674da5aceaf71a692630d56a4ee1e1279ce",
+  "sources": {
+    "README.md": {
+      "sha256": "9e7645fdb4f63c400adbc6a230b57674da5aceaf71a692630d56a4ee1e1279ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.OrderOfElement\nimport Mathlib.Data.Nat.Prime.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p →\n    ∀ (G : Type) [Group G] [Finite G], Nat.card G = 2 ^ p - 1 →\n      ∀ x y : G, x * y = y * x\n",
+    "state": "preparing",
+    "target_digest": "6f2f11fe3dc9906cccf345ef0d704d41042e540db57027a69f1529e4ef48416b"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Groups with three elements are included when the prime exponent is two.",
+      "clause": "group",
+      "conclusion": "The final multiplication equality is required throughout the same group under consideration.",
+      "definitions": "The Group instance supplies multiplication, identity and inverses, and Finite ensures cardinality is an ordinary natural number.",
+      "dependencies": "Mathlib Group and Finite provide the exact group and cardinality framework.",
+      "hypotheses": "Finiteness is implicit in the stated positive finite integer group order. There is no assumption of a special group structure.",
+      "nonvacuity": "For every positive prescribed order there exists a cyclic group on a finite type of that cardinality.",
+      "quantifiers": "The type and group instances are universally bound after the prime exponent, covering all finite group structures.",
+      "scope_and_credit": "The entire second paragraph of the first revision asks about a group G of the stated order, with no narrower class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest prime exponent is two and the resulting group order is three.",
+      "clause": "prime",
+      "conclusion": "The asserted commutativity is required for each prime exponent, including cases where the order is composite.",
+      "definitions": "Nat.Prime is natural number primality and excludes zero and one.",
+      "dependencies": "Mathlib.Data.Nat.Prime.Basic supplies the natural prime predicate used by the target.",
+      "hypotheses": "The source states primality of the exponent p, not primality of the group order.",
+      "nonvacuity": "The exponent eleven gives order 2047 and illustrates the permitted composite order case.",
+      "quantifiers": "The universal natural prime exponent precedes the quantified group and its assumptions.",
+      "scope_and_credit": "The second paragraph literally specifies that p is a prime number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p equal to two the formula gives 3, and no zero-cardinality group enters the assumption.",
+      "clause": "order",
+      "conclusion": "The assertion concerns all finite groups of precisely this order.",
+      "definitions": "Nat.card counts the number of group elements, and natural exponentiation and subtraction express two to p minus one.",
+      "dependencies": "Mathlib natural cardinality and powers implement the source formula without a change in interpretation.",
+      "hypotheses": "Since a prime p is at least two, the natural subtraction here agrees with the positive integer order in the source.",
+      "nonvacuity": "A cyclic group of the prescribed positive order witnesses the domain for every prime exponent.",
+      "quantifiers": "The order equality is a premise for each group under each prime exponent.",
+      "scope_and_credit": "The explicit displayed order in the original second paragraph is reproduced without an extra square-freeness assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs containing the identity and pairs of equal elements are correctly covered by the universal equality.",
+      "clause": "commute",
+      "conclusion": "The universal equality is exactly commutativity and therefore resolves the yes-or-no source question.",
+      "definitions": "The equation x times y equals y times x is the usual pairwise definition of an abelian group.",
+      "dependencies": "Only the ordinary multiplication operation from the Group instance occurs in this conclusion.",
+      "hypotheses": "There is no extra hypothesis on the chosen pair or on the orders of individual elements.",
+      "nonvacuity": "Every finite cyclic group satisfies this equality, while a noncommuting pair would refute the universal claim.",
+      "quantifiers": "Both x and y are universally quantified over the same group inside the order premise.",
+      "scope_and_credit": "The final wording of the first revision asks whether G is abelian, and the target expresses that property directly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "270e0e917c76de2ba3047d90c51d4a6628c2f31d1aeb52da639939f65d34da1b",
+  "repository": "lean4human/L4H-20261220-004448-84E2-AbelianGroupsOfMersenneOrder",
+  "reviewer_operation": "site-review-eKJnDl6-F-OVEiIuSBoT0ObxyUCvdj6l5k4xMKSXGp0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned first revision is the complete two-paragraph standalone author question. Its first paragraph explains why it was posted and contains no mathematical condition. Its second paragraph gives the group, prime exponent, exact order and question of commutativity, all corresponding to the four reviewed clauses. The assigned English and Chinese versions preserve the same quantifier scope and hypotheses.",
+  "source_digest": "9e7645fdb4f63c400adbc6a230b57674da5aceaf71a692630d56a4ee1e1279ce",
+  "target_id": "proposition"
+}
